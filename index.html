@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Fantasy ORIGIN</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-light">
+    <div id="loading-screen" class="overlay active">
+        <div class="loader-content">
+            <h1 class="ff-title">Final Fantasy</h1>
+            <h2 class="ff-subtitle">ORIGIN</h2>
+            <div class="crystal-loader"></div>
+            <p>Restaurando os Cristais...</p>
+        </div>
+    </div>
+
+    <main id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- HUD Overlay -->
+        <div id="hud" class="glass">
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="label">LVL</span>
+                    <span id="lvl-val">1</span>
+                </div>
+                <div class="stat">
+                    <span class="label">HP</span>
+                    <div class="bar-container hp-bar">
+                        <div id="hp-fill" class="bar-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <span class="label">EXP</span>
+                    <div class="bar-container exp-bar">
+                        <div id="exp-fill" class="bar-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <span class="label">MP (K)</span>
+                    <div class="bar-container mp-bar">
+                        <div id="mp-fill" class="bar-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="inventory-toggle" class="btn-icon">Items</div>
+            
+            <div id="equipment-status" class="glass-sub">
+                <div class="eq-item">🗡️: <span id="eq-sword">Standard</span></div>
+                <div class="eq-item">🛡️: <span id="eq-armor">Cloth</span></div>
+                <div class="eq-item">💍: <span id="eq-acc">None</span></div>
+            </div>
+        </div>
+
+        <!-- Dialogue Box -->
+        <div id="dialogue-box" class="glass hidden">
+            <div class="dialogue-text"></div>
+            <div class="dialogue-cursor">▼</div>
+        </div>
+    </main>
+
+    <script type="py" src="./main.py" config='./pyscript.json'></script>
+
+    <script>
+        // Bridge for UI updates if needed
+        window.updateHUD = (hpPercent, expPercent, lvl) => {
+            document.getElementById('hp-fill').style.width = hpPercent + '%';
+            document.getElementById('exp-fill').style.width = expPercent + '%';
+            document.getElementById('lvl-val').innerText = lvl;
+        };
+    </script>
+</body>
+</html>

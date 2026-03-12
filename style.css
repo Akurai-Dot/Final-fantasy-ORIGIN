@@ -1,0 +1,219 @@
+:root {
+    --primary: #3498db;
+    --accent: #f1c40f;
+    --dark: #0a0a12;
+    --glass: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark);
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: radial-gradient(circle, #0f172a 0%, #020617 100%);
+}
+
+#game-canvas {
+    image-rendering: pixelated;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    background: black;
+}
+
+/* UI GLASSMORPHISM */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    gap: 20px;
+}
+
+.glass-sub {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 8px 15px;
+    display: flex;
+    gap: 15px;
+    font-size: 0.8rem;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.eq-item {
+    color: var(--accent);
+}
+
+.eq-item span {
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+}
+
+.stats-bar {
+    display: flex;
+    gap: 30px;
+    flex-grow: 1;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 1px;
+}
+
+.bar-container {
+    width: 150px;
+    height: 8px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.hp-bar .bar-fill { background: linear-gradient(90deg, #e74c3c, #f1c40f); }
+.exp-bar .bar-fill { background: linear-gradient(90deg, #3498db, #9b59b6); }
+.mp-bar .bar-fill { background: linear-gradient(90deg, #1abc9c, #3498db); }
+
+/* TITLES */
+.ff-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 2.5rem;
+    background: linear-gradient(to bottom, #fff, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(52, 152, 219, 0.5));
+    margin-bottom: 5px;
+}
+
+.ff-subtitle {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 20px;
+}
+
+/* LOADER */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #020617;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.crystal-loader {
+    width: 40px;
+    height: 60px;
+    background: var(--primary);
+    margin: 20px auto;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    animation: crystal-pulse 1.5s infinite ease-in-out;
+    filter: drop-shadow(0 0 15px var(--primary));
+}
+
+@keyframes crystal-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* DIALOGUE */
+#dialogue-box {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    min-height: 100px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.dialogue-cursor {
+    align-self: flex-end;
+    color: var(--accent);
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* GAME OVER */
+.game-over-text {
+    color: #e74c3c;
+    font-family: 'Press Start 2P', cursive;
+    text-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+}
+
+.hidden { display: none !important; }
+
+#lvl-val {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1rem;
+    color: var(--accent);
+}

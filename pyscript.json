@@ -1,0 +1,7 @@
+{
+    "packages": [],
+    "files": {
+        "./game_constants.py": "./game_constants.py",
+        "./entities.py": "./entities.py"
+    }
+}
